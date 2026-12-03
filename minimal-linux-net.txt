@@ -23,7 +23,7 @@ https://sourceforge.net/projects/net-tools/ (newest release) --> /mnt/sda8/tmp
 
 6. compile & install net-tools
 ~# cd /mnt/sda8/tmp/net-tools*/
-~# make config (the default answers should all work)
+~# make config (the default answers should all safely work)
 ~# make
 ~# make DESTDIR=/mnt/sda8 BINDIR=/usr/bin SBINDIR=/usr/sbin install
 
