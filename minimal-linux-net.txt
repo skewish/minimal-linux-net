@@ -33,41 +33,38 @@ https://sourceforge.net/projects/net-tools/ (newest release) --> /mnt/sda8/tmp
 ~# make
 ~# make DESTDIR=/mnt/sda8 install
 
-8. update /mnt/sda8/etc/init.d/rcS (adding hostname)
-~# cd /mnt/sda8/etc/init.d; sed -i '5a hostname localhost' rcS
-
-9. add /mnt/sda8/etc/hostname
+8. add /mnt/sda8/etc/hostname
 ~# cat > /mnt/sda8/etc/hostname << 'done'
 localhost
 done
 
-10. add /mnt/sda8/etc/hosts
+9. add /mnt/sda8/etc/hosts
 ~# cat > /mnt/sda8/etc/hosts << 'done'
 127.0.0.1 localhost
 done
 
-11. add /mnt/sda8/etc/nsswitch.conf
+10. add /mnt/sda8/etc/nsswitch.conf
 ~# cat > /mnt/sda8/etc/nsswitch.conf << 'done'
 hosts: files dns
 done
 
-12. add /mnt/sda8/etc/protocols
+11. add /mnt/sda8/etc/protocols
 ~# cat > /mnt/sda8/etc/protocols << 'done'
 icmp 1 ICMP
 done
 
-13. add /mnt/sda8/etc/resolv.conf
+12. add /mnt/sda8/etc/resolv.conf
 ~# cat > /mnt/sda8/etc/resolv.conf << 'done'
 nameserver 1.1.1.1 1.0.0.1
 done
 
-14. obtain default route information for your system
+13. obtain default route information for your system
 ~# ip route show (sample output information shown)
 
 	default via 192.168.0.1 dev eno1 proto dhcp src 192.168.0.254 metric 100
 	192.168.0.0/24 dev eno1 proto kernel scope link src 192.168.0.254 metric 100
 
-15. create a script called "net0up" (use your output information)
+14. create a script called "net0up" (use your output information)
 ~# cat > /mnt/sda8/usr/sbin/net0up << 'done'
 #!/bin/sh
 ifconfig eth0 192.168.0.254 netmask 255.255.255.0 up
@@ -75,22 +72,22 @@ route add default gw 192.168.0.1
 done
 ~# chmod 0755 /mnt/sda8/usr/sbin/net0up
 
-16. create a script called "net0dn"
+15. create a script called "net0dn"
 ~# cat > /mnt/sda8/usr/sbin/net0dn << 'done'
 #!/bin/sh
 ifconfig eth0 down
 done
 ~# chmod 0755 /mnt/sda8/usr/sbin/net0dn
 
-17. reboot (at grub menu select minimal-linux-new)
+16. reboot (at grub menu select minimal-linux-new)
 
-18. plug in an ethernet cable (if not already present)
+17. plug in an ethernet cable (if not already present)
 
-19. test the network connection
+18. test the network connection
 ~# net0up (connects the network)
 ~# ping 8.8.8.8 or ping yahoo.com (use Ctrl-c to stop), or
 ~# telnet telehack.com 23
 ~# net0dn (disconnects the network)
 
-20. if no connection is established, check if eth0 has been renamed 
-~# ifconfig -a (use ed to modify net0up & net0dn as needed)
+19. if no connection is established, check if eth0 has been renamed 
+~# ifconfig -a (use nano to modify net0up & net0dn as needed)
