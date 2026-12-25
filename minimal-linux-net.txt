@@ -18,7 +18,7 @@ minimal-linux-net
 https://ftp.gnu.org/software/inetutils/ (newest release) --> /mnt/sda8/tmp
 https://sourceforge.net/projects/net-tools/ (newest release) --> /mnt/sda8/tmp
 
-5. unpack files, remove archives & chown to root
+5. unpack files, remove tar archives & chown to root
 ~# chown -R 0:0 /mnt/sda8/tmp
 
 6. compile & install net-tools
